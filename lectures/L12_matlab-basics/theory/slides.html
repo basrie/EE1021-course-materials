@@ -6,11 +6,11 @@
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-d4d76bf8491c20bad77d141916dc28e1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.43">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
 
   <meta name="author" content="Basri Erdogan">
-  <title>EE1021 Programming for Engineers – Introduction to MATLAB Programming</title>
+  <title>EE1021 Programming for Engineers – MATLAB: Basics and Plotting</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -95,7 +95,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-2f366650f320edcfcf53d73c80250a32.css">
-  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=3d014554">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -195,8 +195,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Introduction to MATLAB Programming</h1>
-  <p class="subtitle">EE1021 Programming for Engineers - Lecture 12</p>
+  <h1 class="title">MATLAB: Basics and Plotting</h1>
+  <p class="subtitle">EE1021 Programming for Engineers · Lectures 12–13 · 2026–2027</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -207,534 +207,1113 @@ Basri Erdogan
 </div>
 
 </section>
-<section class="slide level2">
-
-<!-- Inline tweaks to keep slides compact and code blocks from clipping -->
-<div class="hidden">
-<style>
-body.smaller .reveal .slides section { font-size: 0.95em; }
-.reveal pre { max-width: 100%; overflow-x: auto; box-sizing: border-box; }
-.reveal pre code { white-space: pre; font-size: 1.12em; display: block; }
-.reveal .columns .column pre { margin-top: 0.25rem; }
-/* MATLAB-like highlighting overrides */
-.reveal code { color: #111; }
-.reveal code span.co { color: #007300 !important; font-style: normal; }
-.reveal code .tok-kw { color: #0000ff !important; font-weight: normal; }
-.reveal code .tok-com { color: #007300 !important; font-style: normal; }
-.reveal code .tok-str { color: #20794d !important; }
-.reveal code .tok-num { color: #ad0000 !important; }
-/* Quarto syntax highlight overrides */
-.sourceCode span.kw { color: #0000ff !important; font-weight: normal !important; }
-.sourceCode span.co { color: #007300 !important; font-style: normal !important; }
-.sourceCode span.st { color: #b200b2 !important; }
-.sourceCode span.ss { color: #b200b2 !important; }
-.sourceCode span.dv { color: #ad0000 !important; }
-/* Target only the data-handling/help examples to keep magenta names */
-#cb8 span.kw, #cb10 span.kw, #cb11 span.kw { color: #000 !important; font-weight: normal !important; }
-#cb8 span.va, #cb10 span.va, #cb11 span.va { color: #b200b2 !important; }
-/* Inline code in lists (function names) */
-.reveal li code:not(.sourceCode):not([class*="language-"]) {
-  color: #1c5b84;
-  font-weight: 700;
-}
-</style>
+<section id="lecture-goals" class="slide level2">
+<h2>Lecture Goals</h2>
+<div class="card-grid">
+<div class="card">
+<p><strong>Part 1 · Numbers and vectors</strong></p>
+<ol type="1">
+<li>Use the <strong>Command Window</strong> as a calculator</li>
+<li>Make a vector with <code>[ ]</code> and with <code>:</code></li>
+<li>Index with <code>( )</code>, starting at 1</li>
+<li>Calculate element by element with <code>.*</code></li>
+</ol>
+</div>
+<div class="card">
+<p><strong>Part 2 · Programs</strong></p>
+<ol start="5" type="1">
+<li>Write a <strong>script</strong> in a <code>.m</code> file</li>
+<li>Write <code>if</code>, <code>for</code> and <code>while</code> blocks that close with <code>end</code></li>
+<li>Write a <strong>function</strong> in its own file</li>
+</ol>
+</div>
+<div class="card">
+<p><strong>Part 3 · Plots and data files</strong></p>
+<ol start="8" type="1">
+<li>Draw a plot with a legend, labels and a grid</li>
+<li>Put two axes in one figure with <code>subplot</code></li>
+<li>Read and write a CSV file of numbers</li>
+</ol>
+</div>
 </div>
 </section>
-<section id="introduction-to-matlab" class="slide level2">
-<h2>Introduction to MATLAB</h2>
-<p>Focus today: quick wins with the command window, tidy variables, fast matrix work.</p>
-<p>Python → MATLAB quick wins:</p>
-<ul>
-<li>1-based indexing, <code>()</code> for access, <code>end</code> closes blocks.</li>
-<li><code>;</code> suppresses output; <code>ans</code> holds unnamed results.</li>
-<li><code>.*</code> / <code>./</code> for element-wise; <code>*</code> for matrix mult.</li>
-<li>Save/load <code>.mat</code>; functions live in their own <code>.m</code> file.</li>
-</ul>
-</section>
-<section id="what-is-matlab" class="slide level2">
-<h2>What is MATLAB?</h2>
-<ul>
-<li>Matrix-first numerical environment, ideal for quick prototyping.</li>
-<li>“Programmable calculator” with built-in visualization.</li>
-<li>Best when you think in vectors and matrices.</li>
-<li>Coming from Python: similar numeric goals, but 1-based indexing, column-major order, and <code>end</code> to close blocks.</li>
-</ul>
-</section>
-<section id="why-use-matlab" class="slide level2">
-<h2>Why use MATLAB?</h2>
-<ul>
-<li>Polished plotting/UI out of the box (no Matplotlib boilerplate).</li>
-<li>Toolboxes for control, signal, stats, optimization without extra installs.</li>
-<li>Tight integration with hardware/Simulink and quick GUIs for lab rigs.</li>
-<li>IDE/debugger tuned for matrices; live scripts with sliders/inputs.</li>
-<li>Great for sharing with non-programmers (students, lab mates) who just run scripts.</li>
-</ul>
-</section>
-<section id="command-window-quick-math" class="slide level2">
-<h2>Command Window: quick math</h2>
-<ul>
-<li>Command window = scratchpad; type expression, press return, see result.</li>
-<li>Spaces do not matter; use it like a calculator.</li>
-<li>Try:</li>
-</ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb1-1"><a></a><span class="fl">2</span> <span class="op">+</span> <span class="fl">3</span><span class="op">*</span><span class="fl">5</span></span>
-<span id="cb1-2"><a></a>(<span class="fl">10</span> <span class="op">+</span> <span class="fl">4</span>) <span class="op">/</span> <span class="fl">3</span></span>
-<span id="cb1-3"><a></a><span class="va">sin</span>(<span class="va">pi</span><span class="op">/</span><span class="fl">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="using-variables" class="slide level2">
-<h2>Using Variables</h2>
-<ul>
-<li>Assign and reuse with <code>=</code>; unnamed output goes into <code>ans</code>.</li>
-<li>End a line with <code>;</code> to suppress printed output (Python only prints when you call <code>print</code>).</li>
-<li>Workspace shows live variables; clear with <code>clear</code> (all) or <code>clear name</code>.</li>
-</ul>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb2-1"><a></a><span class="va">r</span> <span class="op">=</span> <span class="fl">5</span><span class="op">;</span></span>
-<span id="cb2-2"><a></a><span class="va">area</span> <span class="op">=</span> <span class="va">pi</span> <span class="op">*</span> <span class="va">r</span><span class="op">^</span><span class="fl">2</span><span class="op">;</span>   <span class="co">% saved, not printed</span></span>
-<span id="cb2-3"><a></a><span class="va">area</span></span>
-<span id="cb2-4"><a></a><span class="va">clear</span> <span class="va">r</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="naming-rules-built-ins" class="slide level2">
-<h2>Naming rules &amp; built-ins</h2>
-<ul>
-<li>Case-sensitive, start with a letter, use letters/numbers/<code>_</code> only.</li>
-<li>Avoid MATLAB keywords; MATLAB will warn you if you clash.</li>
-<li>Handy built-ins: <code>pi</code>, <code>i</code>/<code>j</code>, <code>inf</code>, <code>nan</code>, <code>eps</code>.</li>
-<li>Python contrast: no implicit imports—these are always in scope.</li>
-</ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb3-1"><a></a><span class="va">radius_cm</span> <span class="op">=</span> <span class="fl">5</span><span class="op">;</span>                  </span>
-<span id="cb3-2"><a></a><span class="va">area</span> <span class="op">=</span> <span class="va">pi</span> <span class="op">*</span> <span class="va">radius_cm</span><span class="op">^</span><span class="fl">2</span><span class="op">;</span>        </span>
-<span id="cb3-3"><a></a><span class="va">machine_tol</span> <span class="op">=</span> <span class="va">eps</span><span class="op">;</span>              </span>
-<span id="cb3-4"><a></a><span class="va">ok_name</span> <span class="op">=</span> <span class="va">isvarname</span>(<span class="ss">'user_id'</span>)<span class="op">;</span> </span>
-<span id="cb3-5"><a></a><span class="va">bad_name</span> <span class="op">=</span> <span class="va">isvarname</span>(<span class="ss">'3cars'</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="matrices-and-arrays" class="slide level2">
-<h2>Matrices and Arrays</h2>
-<ul>
-<li>Everything is an array; build them with brackets and colons.</li>
-<li>Rows separated by semicolons; ranges use <code>start:stop</code> or <code>start:step:stop</code>.</li>
-</ul>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb4-1"><a></a><span class="va">v</span> <span class="op">=</span> [<span class="fl">1</span> <span class="fl">2</span> <span class="fl">3</span> <span class="fl">4</span>]<span class="op">;</span>        <span class="co">% row vector</span></span>
-<span id="cb4-2"><a></a><span class="va">M</span> <span class="op">=</span> [<span class="fl">1</span> <span class="fl">2</span><span class="op">;</span> <span class="fl">3</span> <span class="fl">4</span><span class="op">;</span> <span class="fl">5</span> <span class="fl">6</span>]<span class="op">;</span>  <span class="co">% 3x2 matrix</span></span>
-<span id="cb4-3"><a></a><span class="va">t</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">0.5</span><span class="op">:</span><span class="fl">2.5</span><span class="op">;</span>        <span class="co">% 0 0.5 1.0 1.5 2.0 2.5</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="matrices-and-arrays-operations" class="slide level2">
-<h2>Matrices and Arrays (Operations)</h2>
-<ul>
-<li><code>.*</code> and <code>./</code> for element-wise; plain <code>*</code> and <code>/</code> for matrix math.</li>
-<li>Indexing: <code>A(n)</code> or <code>A(row,col)</code>; rows first, then columns.</li>
-<li>Slices: <code>A(row,:)</code>, <code>A(:,col)</code>, <code>A(:)</code> to flatten.</li>
-<li>Python contrast: indices start at 1, use <code>()</code> not <code>[]</code>, and element-wise uses <code>.*</code> (NumPy’s default is element-wise).</li>
-</ul>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb5-1"><a></a><span class="va">A</span> <span class="op">=</span> [<span class="fl">1</span> <span class="fl">2</span><span class="op">;</span> <span class="fl">3</span> <span class="fl">4</span>]<span class="op">;</span></span>
-<span id="cb5-2"><a></a><span class="va">B</span> <span class="op">=</span> [<span class="fl">10</span> <span class="fl">20</span><span class="op">;</span> <span class="fl">30</span> <span class="fl">40</span>]<span class="op">;</span></span>
-<span id="cb5-3"><a></a><span class="va">elementwise</span> <span class="op">=</span> <span class="va">A</span> <span class="op">.*</span> <span class="va">B</span><span class="op">;</span>   <span class="co">% [10 40; 90 160]</span></span>
-<span id="cb5-4"><a></a><span class="va">matmul</span> <span class="op">=</span> <span class="va">A</span> <span class="op">*</span> <span class="va">B</span><span class="op">;</span>         <span class="co">% matrix multiply</span></span>
-<span id="cb5-5"><a></a><span class="va">row2</span> <span class="op">=</span> <span class="va">A</span>(<span class="fl">2</span><span class="op">,</span> <span class="op">:</span>)<span class="op">;</span>         <span class="co">% row slice</span></span>
-<span id="cb5-6"><a></a><span class="va">lastcol</span> <span class="op">=</span> <span class="va">B</span>(<span class="op">:,</span> <span class="kw">end</span>)<span class="op">;</span>    <span class="co">% column slice</span></span>
-<span id="cb5-7"><a></a><span class="va">flat</span> <span class="op">=</span> <span class="va">A</span>(<span class="op">:</span>)<span class="op">;</span>            <span class="co">% linearized</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="array-subscripting-indexing" class="slide level2">
-<h2>Array Subscripting / Indexing</h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-<p>Consider Matrix A:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb6-1"><a></a><span class="va">A</span> <span class="op">=</span> </span>
-<span id="cb6-2"><a></a><span class="fl">1</span>   <span class="fl">6</span>   <span class="fl">11</span>  <span class="fl">16</span>  <span class="fl">21</span></span>
-<span id="cb6-3"><a></a><span class="fl">2</span>   <span class="fl">7</span>   <span class="fl">12</span>  <span class="fl">17</span>  <span class="fl">22</span></span>
-<span id="cb6-4"><a></a><span class="fl">3</span>   <span class="fl">8</span>   <span class="fl">13</span>  <span class="fl">18</span>  <span class="fl">23</span></span>
-<span id="cb6-5"><a></a><span class="fl">4</span>   <span class="fl">9</span>   <span class="fl">14</span>  <span class="fl">19</span>  <span class="fl">24</span></span>
-<span id="cb6-6"><a></a><span class="fl">5</span>   <span class="fl">10</span>  <span class="fl">15</span>  <span class="fl">20</span>  <span class="fl">25</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column" style="width:60%;">
-<p><strong>Examples:</strong></p>
-<ul>
-<li><code>A(3,1)</code> → 3</li>
-<li><code>A(3)</code> → 3 (Linear indexing)</li>
-<li><code>A(1:5,5)</code> → Column 5</li>
-<li><code>A(:,5)</code> → Column 5</li>
-<li><code>A(21:25)</code> → Elements 21 to 25</li>
-<li><code>A(4:5,2:3)</code> → Sub-matrix</li>
-<li><code>A([9 14;10 15])</code> → Indexing with matrix</li>
-<li><code>A(:,end)</code> → Last column</li>
-</ul>
-</div></div>
-</section>
-<section id="the-variable-editor" class="slide level2">
-<h2>The Variable Editor</h2>
-<ul>
-<li>Double-click a variable in the workspace to open the editor.</li>
-<li>Edit values directly like a spreadsheet; great for quick fixes.</li>
-<li><code>who</code> lists current variables from the command line.</li>
-</ul>
-
-<img data-src="../assets/images/workspace.png" style="width:60.0%" class="r-stretch"></section>
-<section id="the-command-history" class="slide level2">
-<h2>The Command History</h2>
-<ul>
-<li>MATLAB stores recent commands; double-click to rerun (watch for changed variables).</li>
-<li>Use the up-arrow to search through history; start typing to filter.</li>
-<li><code>clc</code> clears the command window; history stays.</li>
-</ul>
-
-<img data-src="../assets/images/command_history.png" class="r-stretch"></section>
-<section id="functions" class="slide level2">
-<h2>Functions</h2>
-<ul>
-<li>Learn the built-ins first: <code>mean</code>, <code>std</code>, <code>plot</code>, <code>sum</code>, <code>linspace</code>, etc.</li>
-<li>Standard pattern:</li>
-</ul>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb7-1"><a></a>[<span class="va">out1</span><span class="op">,</span> <span class="va">out2</span>] <span class="op">=</span> <span class="va">function_name</span>(<span class="va">in1</span><span class="op">,</span> <span class="va">in2</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li>If you skip the output, it goes into <code>ans</code>.</li>
-</ul>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb8-1"><a></a>[<span class="va">m</span><span class="op">,</span> <span class="va">s</span>] <span class="op">=</span> <span class="va">mean_and_std</span>([<span class="fl">1</span> <span class="fl">2</span> <span class="fl">3</span> <span class="fl">4</span> <span class="fl">5</span>])<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="common-functions" class="slide level2">
-<h2>Common Functions</h2>
+<section id="predict-the-output-a-matlab-program" class="slide level2 checkpoint dense-code">
+<h2>Predict the Output: A MATLAB Program</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li><code>mean</code>: compute mean</li>
-<li><code>std</code>: compute standard deviation</li>
-<li><code>min</code> / <code>max</code>: min/max values</li>
-<li><code>rand</code> / <code>randn</code>: random numbers</li>
-</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb1-1"><a></a><span class="va">volts</span> <span class="op">=</span> [<span class="fl">0</span> <span class="fl">2</span> <span class="fl">4</span> <span class="fl">6</span>]<span class="op">;</span></span>
+<span id="cb1-2"><a></a><span class="va">amps</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb1-3"><a></a><span class="va">total</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
+<span id="cb1-4"><a></a><span class="kw">for</span> <span class="va">k</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span></span>
+<span id="cb1-5"><a></a>    <span class="va">total</span> <span class="op">=</span> <span class="va">total</span> <span class="op">+</span> <span class="va">amps</span>(<span class="va">k</span>)<span class="op">;</span></span>
+<span id="cb1-6"><a></a><span class="kw">end</span></span>
+<span id="cb1-7"><a></a><span class="va">disp</span>(<span class="va">total</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ol type="1">
+<li>What does this MATLAB program show?</li>
+<li>Write two differences from Python.</li>
+</ol>
 </div><div class="column" style="width:50%;">
-<ul>
-<li><code>size</code>: size of a matrix</li>
-<li><code>randperm</code>: random permutation</li>
-<li><code>sqrt</code>: square root</li>
-<li><code>find</code>: find indices satisfying condition</li>
-</ul>
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb9-1"><a></a><span class="va">vals</span> <span class="op">=</span> <span class="va">randn</span>(<span class="fl">1</span><span class="op">,</span><span class="fl">5</span>)<span class="op">;</span> </span>
-<span id="cb9-2"><a></a><span class="va">mu</span> <span class="op">=</span> <span class="va">mean</span>(<span class="va">vals</span>)<span class="op">;</span>       <span class="co">% black keyword, magenta vars</span></span>
-<span id="cb9-3"><a></a><span class="va">sigma</span> <span class="op">=</span> <span class="va">std</span>(<span class="va">vals</span>)<span class="op">;</span></span>
-<span id="cb9-4"><a></a><span class="va">mn</span> <span class="op">=</span> <span class="va">min</span>(<span class="va">vals</span>)<span class="op">;</span></span>
-<span id="cb9-5"><a></a><span class="va">mx</span> <span class="op">=</span> <span class="va">max</span>(<span class="va">vals</span>)<span class="op">;</span></span>
-<span id="cb9-6"><a></a><span class="va">perm</span> <span class="op">=</span> <span class="va">randperm</span>(<span class="fl">5</span><span class="op">,</span><span class="fl">3</span>)<span class="op">;</span></span>
-<span id="cb9-7"><a></a><span class="va">pos_idx</span> <span class="op">=</span> <span class="va">find</span>(<span class="va">vals</span> <span class="op">&gt;</span> <span class="fl">0</span>)<span class="op">;</span></span>
-<span id="cb9-8"><a></a><span class="va">shape</span> <span class="op">=</span> <span class="va">size</span>(<span class="va">vals</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div></div>
-<p><em>Python parallels:</em> <code>mean/std/min/max</code> ~ <code>numpy.mean/std/min/max</code>; <code>rand</code>/<code>randn</code> ~ <code>np.random.rand/randn</code>; <code>find(cond)</code> ~ <code>np.where(cond)</code>; <code>size(A)</code> ~ <code>A.shape</code>.</p>
-</section>
-<section id="data-handling" class="slide level2">
-<h2>Data Handling</h2>
-<div>
-<ul>
-<li class="fragment">Save workspace: <code>save mysession</code> (creates <code>mysession.mat</code> in current folder).</li>
-<li class="fragment">Load later with <code>load mysession</code>; watch for name collisions.</li>
-<li class="fragment">Adjust the search path if files live outside the current folder.</li>
-<li class="fragment">Python contrast: <code>save/load</code> writes <code>.mat</code> (like <code>pickle</code>/<code>np.save</code>); loading can overwrite variables in the base workspace.</li>
-</ul>
-<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb10-1"><a></a><span class="va">save</span> <span class="va">my_data</span>.<span class="va">mat</span><span class="op">;</span> </span>
-<span id="cb10-2"><a></a><span class="va">clear</span><span class="op">;</span> </span>
-<span id="cb10-3"><a></a><span class="va">load</span> <span class="va">my_data</span>.<span class="va">mat</span><span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="answer fragment fade-up" data-focus="2,4-5,7">
+<div class="ans-rows">
+<p><span class="ans-key">shows</span> <span class="ans-val"><code>0.1200</code></span></p>
+<p><span class="ans-key">different</span> <span class="ans-val"><code>end</code> closes the loop; no <code>:</code></span></p>
+<p><span class="ans-key">different</span> <span class="ans-val">the index is in <code>( )</code> and starts at 1</span></p>
 </div>
-</section>
-<section id="getting-help" class="slide level2">
-<h2>Getting Help</h2>
-<ul>
-<li><code>help function</code> for quick docs; <code>doc function</code> for full examples.</li>
-<li><code>demo</code> shows built-in walkthroughs.</li>
-<li>MathWorks docs are excellent; community answers are everywhere.</li>
-<li>If stuck: search the function name + “MATLAB example.”</li>
-<li>Python parallel: <code>doc func</code> ~ <code>help(func)</code>; use <code>which func</code> to see the file being called (like <code>inspect.getfile</code>).</li>
-</ul>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb11-1"><a></a><span class="va">doc</span> <span class="va">plot</span></span>
-<span id="cb11-2"><a></a><span class="va">help</span> <span class="va">sin</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="ans-why fragment fade-up" data-focus="2,5">
+<p><strong>Why:</strong> <code>amps</code> holds 0, 0.02, 0.04 and 0.06. The loop adds the four values: 0.12. MATLAB shows 4 digits after the point.</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>Today: the <strong>ideas</strong> of Python stay the same. Only the way to write them changes.</p>
+</div>
 </section>
 <section>
-<section id="basics-of-programming" class="title-slide slide level1 center">
-<h1>Basics of Programming</h1>
-
+<section id="part-1-numbers-and-vectors" class="title-slide slide level1 section-divider center">
+<h1>Part 1: Numbers and Vectors</h1>
 </section>
-<section id="why-program-in-matlab" class="slide level2">
-<h2>Why program in MATLAB?</h2>
-<ul>
-<li>Ubiquitous in engineering labs and courses; matches what industry expects.</li>
-<li>Hardware/Simulink integration makes control/signal prototypes fast.</li>
-<li>Live scripts mix narrative, code, and plots for easy sharing.</li>
-<li>Toolboxes remove dependency wrangling (no pip/conda env drift).</li>
-<li>Friendly for non-programmers to run and tweak scripts without setup.</li>
-</ul>
-</section>
-<section id="matlab-data-structures-strings" class="slide level2">
-<h2>MATLAB Data Structures: Strings</h2>
-<ul>
-<li>MATLAB deals with many different types of variable.</li>
-<li>So far we have only considered single numbers, arrays and matrices.</li>
-<li>MATLAB can also operate on <strong>strings</strong>, which are just text variables.</li>
-<li>Strings are entered using single quotation marks <code>' '</code> (double quotes give string scalars; both differ from Python’s list of chars).</li>
-<li>Strings can be treated much the same as numeric variables.</li>
-<li>They can be concatenated, but follow standard rules.</li>
-<li>The functions <code>int2str</code> and <code>num2str</code> convert numbers to strings, for display reasons.</li>
-<li>The function <code>disp</code> displays a string in the MATLAB command window.</li>
-</ul>
-</section>
-<section id="matlab-data-structures-strings-example" class="slide level2">
-<h2>MATLAB Data Structures: Strings (Example)</h2>
-<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb12-1"><a></a><span class="va">s1</span> <span class="op">=</span> <span class="ss">'Hello'</span><span class="op">;</span></span>
-<span id="cb12-2"><a></a><span class="va">s2</span> <span class="op">=</span> <span class="ss">'World'</span><span class="op">;</span></span>
-<span id="cb12-3"><a></a><span class="va">msg</span> <span class="op">=</span> [<span class="va">s1</span> <span class="ss">' '</span> <span class="va">s2</span>]<span class="op">;</span> <span class="co">% Concatenation</span></span>
-<span id="cb12-4"><a></a><span class="va">disp</span>(<span class="va">msg</span>)<span class="op">;</span></span>
-<span id="cb12-5"><a></a><span class="va">num_str</span> <span class="op">=</span> <span class="va">num2str</span>(<span class="fl">42</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="matlab-data-structures-cells-and-structures" class="slide level2">
-<h2>MATLAB Data Structures: Cells and Structures</h2>
-</section>
-<section id="cell-arrays" class="slide level2">
-<h2>Cell Arrays</h2>
-<ul>
-<li>Hold mixed shapes/types in one container using <code>{ }</code>.</li>
-<li>Access elements with <code>{ }</code>, then index inside with <code>()</code>.</li>
-<li>Great for variable-length strings or mixed objects.</li>
-<li>Think “cell array ≈ Python list (mixed types allowed).”</li>
-</ul>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb13-1"><a></a><span class="va">words</span> <span class="op">=</span> {<span class="ss">'foo'</span><span class="op">,</span> <span class="ss">'longer phrase'</span><span class="op">,</span> <span class="ss">'bar'</span>}<span class="op">;</span></span>
-<span id="cb13-2"><a></a><span class="va">words</span>{<span class="fl">2</span>}          <span class="co">% returns 'longer phrase'</span></span>
-<span id="cb13-3"><a></a><span class="va">sizes</span> <span class="op">=</span> [<span class="va">numel</span>(<span class="va">words</span>{<span class="fl">1</span>})<span class="op">,</span> <span class="va">numel</span>(<span class="va">words</span>{<span class="fl">2</span>})]<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="structures" class="slide level2">
-<h2>Structures</h2>
-<ul>
-<li>Group related data by field name: <code>struct.field</code>.</li>
-<li>Useful for participant records: names + data together.</li>
-<li>Fields can hold any type, even nested structs.</li>
-<li>Think “struct ≈ Python dict with dot access.”</li>
-</ul>
-<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb14-1"><a></a><span class="va">p</span>.<span class="va">name</span> <span class="op">=</span> <span class="ss">'Ali'</span><span class="op">;</span></span>
-<span id="cb14-2"><a></a><span class="va">p</span>.<span class="va">score</span> <span class="op">=</span> [<span class="fl">88</span> <span class="fl">92</span> <span class="fl">90</span>]<span class="op">;</span></span>
-<span id="cb14-3"><a></a><span class="va">p</span>.<span class="va">meta</span>.<span class="va">id</span> <span class="op">=</span> <span class="fl">42</span><span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="creating-a-script" class="slide level2">
-<h2>Creating a script</h2>
-<ul>
-<li>New script: “New script”, <code>Ctrl+N</code>, or File -&gt; New -&gt; Script.</li>
-<li>Scripts are <code>.m</code> files that run top-to-bottom.</li>
-<li>Use current folder or add paths so MATLAB can find the file.</li>
-</ul>
-
-<img data-src="../assets/images/create_new_script.png" class="r-stretch"></section>
-<section id="running-a-script" class="slide level2">
-<h2>Running a script</h2>
-<ul>
-<li>Save then run with <strong>Run</strong> (F5); highlighted region runs with F9.</li>
-<li>Scripts share the base workspace (they see current variables).</li>
-<li>Keep the Current Folder set to where the script lives.</li>
-</ul>
-
-<img data-src="../assets/images/save_and_run.png" class="r-stretch"></section>
-<section id="annotating-code" class="slide level2">
-<h2>Annotating Code</h2>
-<ul>
-<li>Comment with <code>%</code>; block comments: <code>%{ ... %}</code>.</li>
-<li>Use <code>%%</code> to split code into runnable cells (Ctrl+Enter).</li>
-<li>Long lines: end with <code>...</code> to continue.</li>
-</ul>
-<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb15-1"><a></a><span class="co">%% load data</span></span>
-<span id="cb15-2"><a></a><span class="va">x</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">;</span>  <span class="co">% inline comment</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="more-advanced-programming" class="slide level2">
-<h2>More Advanced Programming</h2>
-<ul>
-<li>Conditionals choose branches; loops repeat work.</li>
-<li>Always update loop conditions; <code>Ctrl+C</code> stops a runaway loop.</li>
-<li>Start simple: one <code>if</code>, one <code>for</code>, then expand.</li>
-</ul>
-<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb16-1"><a></a><span class="co">% MATLAB closes blocks with end (Python uses indent/colon)</span></span>
-<span id="cb16-2"><a></a><span class="kw">for</span> <span class="va">i</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span></span>
-<span id="cb16-3"><a></a>    <span class="kw">if</span> <span class="va">i</span> <span class="op">==</span> <span class="fl">2</span></span>
-<span id="cb16-4"><a></a>        <span class="va">disp</span>(<span class="st">"middle"</span>)</span>
-<span id="cb16-5"><a></a>    <span class="kw">end</span></span>
-<span id="cb16-6"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="review-of-matlab-operators" class="slide level2">
-<h2>Review of MATLAB Operators</h2>
+<section id="the-matlab-desktop-has-four-parts" class="slide level2">
+<h2>The MATLAB Desktop Has Four Parts</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Relational</strong></p>
+<div class="column" style="width:60%;">
+<div class="shot">
+<p><img data-src="../assets/l12_matlab_desktop.png" class="" alt="A screenshot of the MATLAB R2025b desktop. On the left, the panel Files shows log.csv and resistor.m. Below it, the panel Workspace shows the variables amps, ohms, volts and watts with their values. In the middle, the Editor shows the file resistor.m. On the right, the Command Window shows the commands resistor and amps with their output."></p>
+<p><span class="hl h-cmd fragment" data-fragment-index="1"></span> <span class="hl h-ws fragment" data-fragment-index="2"></span> <span class="hl h-editor fragment" data-fragment-index="3"></span> <span class="hl h-folder fragment" data-fragment-index="4"></span></p>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="steps">
+<div class="step fragment fade-up" data-fragment-index="1">
+<p><span class="tag">Command Window</span> type one command after <code>&gt;&gt;</code> and press Enter. MATLAB runs it at once, like Python at <code>&gt;&gt;&gt;</code>.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="2">
+<p><span class="tag t-add">Workspace</span> the variables that exist now, with their values</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="3">
+<p><span class="tag t-replace">Editor</span> write a program in a file and run it, like a <code>.py</code> file in VS Code</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="4">
+<p><span class="tag t-note">Current Folder</span> the panel <strong>Files</strong>: the <strong>working folder</strong> (Lecture 10). MATLAB looks for your programs and data files here.</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway" data-fragment-index="5">
+<p>Try one line in the Command Window. Write a program in the Editor.</p>
+</div>
+</section>
+<section id="the-command-window-is-a-calculator" class="slide level2">
+<h2>The Command Window Is a Calculator</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div class="cmdwin">
+<div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; 230 / 100</span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>    2.3000</span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts = 230;</span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; amps = volts / 100</span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>amps =</span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>    2.3000</span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; watts = volts * amps;</span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; watts</span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a>watts =</span>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>   529</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:54%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1-3">
+<p>a result without a name goes to the variable <code>ans</code> (answer)</p>
+</div>
+<div class="step fragment fade-up" data-focus="4" data-show="4">
+<p><span class="tag t-replace">semicolon</span> a line that ends with <code>;</code>: MATLAB calculates and shows <strong>nothing</strong></p>
+</div>
+<div class="step fragment fade-up" data-focus="5-7" data-show="5-7">
+<p>no <code>;</code> at the end: MATLAB shows the name and the value</p>
+</div>
+<div class="step fragment fade-up" data-focus="8-11" data-show="8-11">
+<p>type the name of a variable to see its value</p>
+</div>
+<div class="step fragment fade-up" data-focus="3,7">
+<p>MATLAB shows <code>2.3000</code>: 4 digits after the point. In memory, the number has about 16 digits.</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>In Python, <code>;</code> is not needed. In MATLAB, <code>;</code> means: do not show the result.</p>
+</div>
+</section>
+<section id="small-differences-between-python-and-matlab" class="slide level2">
+<h2>Small Differences Between Python and MATLAB</h2>
+<div class="cmp">
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">op</th>
-<th style="text-align: left;">meaning</th>
+<th></th>
+<th>Python</th>
+<th>MATLAB</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>==</code></td>
-<td style="text-align: left;">equal to</td>
+<td>comment</td>
+<td><code># text</code></td>
+<td><code>% text</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>&lt;</code></td>
-<td style="text-align: left;">less than</td>
+<td>power</td>
+<td><code>2 ** 10</code></td>
+<td><code>2 ^ 10</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>&gt;</code></td>
-<td style="text-align: left;">greater than</td>
+<td>not equal</td>
+<td><code>a != b</code></td>
+<td><code>a ~= b</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>&lt;=</code></td>
-<td style="text-align: left;">less than or equal to</td>
+<td>and, or, not</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+<td><code>&amp;&amp;</code>, <code>||</code>, <code>~</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>&gt;=</code></td>
-<td style="text-align: left;">greater than or equal to</td>
+<td>true, false</td>
+<td><code>True</code>, <code>False</code></td>
+<td><code>true</code>, <code>false</code> (shown as <code>1</code>, <code>0</code>)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>~=</code></td>
-<td style="text-align: left;">not equal to</td>
+<td>remainder</td>
+<td><code>7 % 2</code></td>
+<td><code>mod(7, 2)</code></td>
+</tr>
+<tr class="odd">
+<td>add to a variable</td>
+<td><code>x += 1</code></td>
+<td><code>x = x + 1</code></td>
+</tr>
+<tr class="even">
+<td>show a value</td>
+<td><code>print(x)</code></td>
+<td><code>disp(x)</code></td>
+</tr>
+<tr class="odd">
+<td>square root, π</td>
+<td><code>import math</code>, then <code>math.sqrt(x)</code>, <code>math.pi</code></td>
+<td><code>sqrt(x)</code>, <code>pi</code>: no import</td>
 </tr>
 </tbody>
 </table>
-</div><div class="column" style="width:50%;">
-<p><strong>Logical</strong></p>
+<p>The same in both: <code>=</code>, <code>==</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and names with letters, digits and <code>_</code>.</p>
+</div>
+<div class="fragment fade-up takeaway">
+<p><code>%</code> is the remainder in Python. In MATLAB, <code>%</code> starts a <strong>comment</strong>.</p>
+</div>
+</section>
+<section id="makes-a-vector-makes-a-range" class="slide level2 dense-code">
+<h2><code>[ ]</code> Makes a Vector; <code>:</code> Makes a Range</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="cmdwin">
+<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts = [0 2 4 6]</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>volts =</span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>     0     2     4     6</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; t = 0:2:8</span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>t =</span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>     0     2     4     6     8</span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; n = 1:5</span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>n =</span>
+<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a>     1     2     3     4     5</span>
+<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; x = linspace(0, 1, 5)</span>
+<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a>x =</span>
+<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a>         0    0.2500    0.5000    0.7500    1.0000</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1-3">
+<p><span class="tag">vector</span> square brackets, with spaces between the values. It works like a NumPy array (Lecture 9), not like a list.</p>
+</div>
+<div class="step fragment fade-up" data-focus="4-6" data-show="4-6">
+<p><span class="tag t-replace">range</span> <code>start:step:stop</code>. The stop value 8 <strong>is</strong> in the vector.</p>
+</div>
+<div class="step fragment fade-up" data-focus="7-9" data-show="7-9">
+<p><code>start:stop</code> has step 1</p>
+</div>
+<div class="step fragment fade-up" data-focus="10-12" data-show="10-12">
+<p><span class="tag t-add"><code>linspace</code></span> the same as <code>np.linspace</code>: start, stop, <strong>number of points</strong></p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p><code>0:2:8</code> has 5 values. In Python, <code>np.arange(0, 8, 2)</code> has 4 values: the 8 is not there.</p>
+</div>
+</section>
+<section id="index-with-.-the-first-index-is-1." class="slide level2 dense-code">
+<h2>Index with <code>( )</code>. The First Index Is 1.</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div class="cmdwin">
+<div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts = [10 20 30 40 50];</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts(1)</span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>    10</span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts(end)</span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>    50</span>
+<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts(2:4)</span>
+<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a>    20    30    40</span>
+<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts(0)</span>
+<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a>Array indices must be positive</span>
+<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a>integers or logical values.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:54%;">
+<div class="trace">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">op</th>
-<th style="text-align: left;">meaning</th>
+<th>element</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>&amp;&amp;</code></td>
-<td style="text-align: left;">logical and</td>
+<td>Python index</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>||</code></td>
-<td style="text-align: left;">logical or</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>&amp;</code></td>
-<td style="text-align: left;">element-wise and</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>|</code></td>
-<td style="text-align: left;">element-wise or</td>
+<td>MATLAB index</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="steps">
+<div class="step fragment fade-up" data-focus="2-4">
+<p>the index is in parentheses <code>( )</code>, not in <code>[ ]</code>. The first element has index <strong>1</strong>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="5-7" data-show="5-7">
+<p><code>end</code> is the last index. Python: <code>volts[-1]</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="8-10" data-show="8-10">
+<p><code>2:4</code> gives the elements 2, 3 and 4: <strong>both ends</strong>. Python: <code>volts[1:4]</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="11-13" data-show="11-13">
+<p>there is no index 0: MATLAB shows an error</p>
+</div>
+</div>
 </div></div>
+<div class="fragment fade-up takeaway">
+<p>Python counts from 0. MATLAB counts from 1.</p>
+</div>
 </section>
-<section id="if-statements" class="slide level2">
-<h2>‘If’ Statements</h2>
+<section id="calculate-element-by-element" class="slide level2 dense-code">
+<h2><code>.*</code> <code>./</code> <code>.^</code> Calculate Element by Element</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li>Use <code>if</code> to execute code <strong>only if</strong> a condition is true.</li>
-<li>Must end with <code>end</code>.</li>
-<li>Use <code>else</code> or <code>elseif</code> for alternatives.</li>
-<li><strong>Note:</strong> <code>elseif</code> is different from <code>else if</code> (nested).</li>
-</ul>
+<div class="cmdwin">
+<div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts = [0 2 4 6];</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; amps = volts / 100</span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>amps =</span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>         0    0.0200    0.0400    0.0600</span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; watts = volts .* amps</span>
+<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a>watts =</span>
+<span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a>         0    0.0400    0.1600    0.3600</span>
+<span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts .^ 2</span>
+<span id="cb5-9"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb5-10"><a aria-hidden="true" tabindex="-1"></a>     0     4    16    36</span>
+<span id="cb5-11"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; volts * amps</span>
+<span id="cb5-12"><a aria-hidden="true" tabindex="-1"></a>Incorrect dimensions for matrix</span>
+<span id="cb5-13"><a aria-hidden="true" tabindex="-1"></a>multiplication. ...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 </div><div class="column" style="width:50%;">
-<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb17-1"><a></a><span class="va">temp</span> <span class="op">=</span> <span class="fl">32</span><span class="op">;</span></span>
-<span id="cb17-2"><a></a><span class="kw">if</span> <span class="va">temp</span> <span class="op">&gt;</span> <span class="fl">30</span></span>
-<span id="cb17-3"><a></a>    <span class="va">label</span> <span class="op">=</span> <span class="st">"hot"</span><span class="op">;</span></span>
-<span id="cb17-4"><a></a><span class="kw">elseif</span> <span class="va">temp</span> <span class="op">&gt;</span> <span class="fl">15</span></span>
-<span id="cb17-5"><a></a>    <span class="va">label</span> <span class="op">=</span> <span class="st">"mild"</span><span class="op">;</span></span>
-<span id="cb17-6"><a></a><span class="kw">else</span></span>
-<span id="cb17-7"><a></a>    <span class="va">label</span> <span class="op">=</span> <span class="st">"cold"</span><span class="op">;</span></span>
-<span id="cb17-8"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1-4">
+<p>a vector and <strong>one number</strong>: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> work on every element, as in NumPy</p>
+</div>
+<div class="step fragment fade-up" data-focus="5-7" data-show="5-7">
+<p><code>.*</code> multiplies two vectors of the same length: first with first, second with second, … Here: power = voltage × current.</p>
+</div>
+<div class="step fragment fade-up" data-focus="8-10" data-show="8-10">
+<p><code>.^</code> is the power of every element. <code>./</code> divides element by element.</p>
+</div>
+<div class="step fragment fade-up" data-focus="11-13" data-show="11-13">
+<p><span class="tag t-replace">no dot</span> <code>*</code> alone is <strong>matrix multiplication</strong> (Linear Algebra). For these two vectors it is an error.</p>
+</div>
+<div class="step fragment fade-up">
+<p>functions take a whole vector: <code>sqrt(volts)</code>, <code>sin(t)</code>, <code>sum(volts)</code>, <code>mean(volts)</code>, <code>max(volts)</code></p>
+</div>
+</div>
 </div></div>
+<div class="fragment fade-up takeaway">
+<p>Between two vectors, write the <strong>dot</strong>: <code>.*</code> <code>./</code> <code>.^</code></p>
+</div>
 </section>
-<section id="switchcase-statements" class="slide level2">
-<h2>‘Switch/Case’ Statements</h2>
+<section id="a-matrix-has-rows-and-columns-arow-column" class="slide level2 dense-code">
+<h2>A Matrix Has Rows and Columns: <code>A(row, column)</code></h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="cmdwin">
+<div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; A = [1 2 3; 4 5 6]</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>A =</span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>     1     2     3</span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a>     4     5     6</span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; A(2, 3)</span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a>     6</span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; A(1, :)</span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a>     1     2     3</span>
+<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; A(:, 2)</span>
+<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb6-13"><a aria-hidden="true" tabindex="-1"></a>     2</span>
+<span id="cb6-14"><a aria-hidden="true" tabindex="-1"></a>     5</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1-4">
+<p><span class="tag">matrix</span> a <code>;</code> inside the brackets starts a new row: 2 rows, 3 columns. <code>size(A)</code> gives <code>2 3</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="5-7" data-show="5-7">
+<p><code>A(row, column)</code>: the row first, then the column. Both start at 1.</p>
+</div>
+<div class="step fragment fade-up" data-focus="8-10" data-show="8-10">
+<p><code>:</code> alone means <strong>all</strong>: row 1, all columns</p>
+</div>
+<div class="step fragment fade-up" data-focus="11-14" data-show="11-14">
+<p>all rows, column 2. The result is a column vector.</p>
+</div>
+<div class="step fragment fade-up">
+<p>a table of measurements is a matrix: one row for each measurement, one column for each quantity (Part 3)</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>In MATLAB, a vector is a matrix with one row, and a number is a matrix with one row and one column.</p>
+</div>
+</section>
+<section id="write-the-values-of-v-a-b-and-c" class="slide level2 checkpoint">
+<h2>Write the Values of <code>v</code>, <code>a</code>, <code>b</code> and <code>c</code></h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb7-1"><a></a><span class="va">v</span> <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">2</span><span class="op">:</span><span class="fl">10</span><span class="op">;</span>                <span class="co">% line A</span></span>
+<span id="cb7-2"><a></a><span class="va">a</span> <span class="op">=</span> <span class="va">v</span>(<span class="fl">2</span>)<span class="op">;</span>                  <span class="co">% line B</span></span>
+<span id="cb7-3"><a></a><span class="va">b</span> <span class="op">=</span> <span class="va">v</span>(<span class="kw">end</span>) <span class="op">-</span> <span class="va">v</span>(<span class="fl">1</span>)<span class="op">;</span>         <span class="co">% line C</span></span>
+<span id="cb7-4"><a></a><span class="va">c</span> <span class="op">=</span> <span class="va">v</span>(<span class="fl">1</span><span class="op">:</span><span class="fl">2</span>) <span class="op">.*</span> [<span class="fl">10</span> <span class="fl">100</span>]<span class="op">;</span>    <span class="co">% line D</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Write the value of each variable after the four lines.</p>
+</div><div class="column" style="width:48%;">
+<div class="answer fragment fade-up" data-focus="1-4">
+<div class="ans-rows">
+<p><span class="ans-key"><code>v</code></span> <span class="ans-val"><code>2  4  6  8  10</code></span></p>
+<p><span class="ans-key"><code>a</code></span> <span class="ans-val"><code>4</code></span></p>
+<p><span class="ans-key"><code>b</code></span> <span class="ans-val"><code>8</code></span></p>
+<p><span class="ans-key"><code>c</code></span> <span class="ans-val"><code>20  400</code></span></p>
+</div>
+<div class="ans-why fragment fade-up" data-focus="1-2,4">
+<p><strong>Why:</strong> line A: the stop value 10 is in the vector. Line B: index 2 is the <strong>second</strong> element. Line D: <code>v(1:2)</code> is <code>2 4</code>, and <code>.*</code> multiplies element by element.</p>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="part-2-programs" class="title-slide slide level1 section-divider center">
+<h1>Part 2: Programs</h1>
+</section>
+<section id="a-script-is-a-.m-file-with-matlab-commands" class="slide level2 dense-code">
+<h2>A Script Is a <code>.m</code> File with MATLAB Commands</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="file" data-name="resistor.m">
+<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb8-1"><a></a><span class="co">% current and power of a resistor</span></span>
+<span id="cb8-2"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">12</span><span class="op">;</span></span>
+<span id="cb8-3"><a></a><span class="va">ohms</span> <span class="op">=</span> <span class="fl">220</span><span class="op">;</span></span>
+<span id="cb8-4"><a></a></span>
+<span id="cb8-5"><a></a><span class="va">amps</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="va">ohms</span><span class="op">;</span></span>
+<span id="cb8-6"><a></a><span class="va">watts</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">*</span> <span class="va">amps</span><span class="op">;</span></span>
+<span id="cb8-7"><a></a></span>
+<span id="cb8-8"><a></a><span class="va">disp</span>(<span class="va">amps</span>)</span>
+<span id="cb8-9"><a></a><span class="va">fprintf</span>(<span class="st">"power: %.2f W\n"</span><span class="op">,</span> <span class="va">watts</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cmdwin">
+<div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; resistor</span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    0.0545</span>
+<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>power: 0.65 W</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="steps">
+<div class="step fragment fade-up">
+<p><span class="tag">script</span> a file with MATLAB commands. Its name ends with <code>.m</code>, as a Python program ends with <code>.py</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:1">
+<p><code>%</code> starts a comment</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:2-6">
+<p>each line ends with <code>;</code>: the script calculates and shows nothing</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:8;2:1-2" data-show="2:1-2">
+<p>to run it: the <strong>Run</strong> button (F5), or type the name without <code>.m</code>. <code>disp</code> shows a value without its name.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:9;2:3" data-show="2:3">
+<p><code>fprintf</code> writes text with numbers. <code>%.2f</code> is the place of a number with 2 digits after the point. <code>\n</code> ends the line.</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>A script name has letters, digits and <code>_</code>, with no spaces. Do not use the name of a MATLAB function.</p>
+</div>
+</section>
+<section id="if-elseif-else-the-word-end-closes-the-block" class="slide level2 dense-code">
+<h2><code>if</code>, <code>elseif</code>, <code>else</code>: The Word <code>end</code> Closes the Block</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li>Evaluates a <strong>single variable</strong> against multiple options.</li>
-<li>Cleaner than many nested <code>elseif</code>s.</li>
-<li>Often used for string comparisons.</li>
-<li>Must end with <code>end</code>.</li>
-</ul>
+<div class="lang py" data-name="Python (Lecture 2)">
+<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a></a>volts <span class="op">=</span> <span class="fl">3.7</span></span>
+<span id="cb10-2"><a></a><span class="cf">if</span> volts <span class="op">&gt;</span> <span class="fl">4.1</span>:</span>
+<span id="cb10-3"><a></a>    state <span class="op">=</span> <span class="st">"full"</span></span>
+<span id="cb10-4"><a></a><span class="cf">elif</span> volts <span class="op">&gt;</span> <span class="fl">3.5</span>:</span>
+<span id="cb10-5"><a></a>    state <span class="op">=</span> <span class="st">"ok"</span></span>
+<span id="cb10-6"><a></a><span class="cf">else</span>:</span>
+<span id="cb10-7"><a></a>    state <span class="op">=</span> <span class="st">"low"</span></span>
+<span id="cb10-8"><a></a><span class="bu">print</span>(state)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 </div><div class="column" style="width:50%;">
-<div class="sourceCode" id="cb18"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb18-1"><a></a><span class="va">day</span> <span class="op">=</span> <span class="st">"Mon"</span><span class="op">;</span></span>
-<span id="cb18-2"><a></a><span class="kw">switch</span> <span class="va">day</span></span>
-<span id="cb18-3"><a></a>    <span class="kw">case</span> {<span class="st">"Sat"</span><span class="op">,</span><span class="st">"Sun"</span>}</span>
-<span id="cb18-4"><a></a>        <span class="va">kind</span> <span class="op">=</span> <span class="st">"weekend"</span><span class="op">;</span></span>
-<span id="cb18-5"><a></a>    <span class="kw">case</span> {<span class="st">"Mon"</span><span class="op">,</span><span class="st">"Tue"</span><span class="op">,</span><span class="st">"Wed"</span><span class="op">,</span><span class="st">"Thu"</span><span class="op">,</span><span class="st">"Fri"</span>}</span>
-<span id="cb18-6"><a></a>        <span class="va">kind</span> <span class="op">=</span> <span class="st">"weekday"</span><span class="op">;</span></span>
-<span id="cb18-7"><a></a>    <span class="kw">otherwise</span></span>
-<span id="cb18-8"><a></a>        <span class="va">kind</span> <span class="op">=</span> <span class="st">"unknown"</span><span class="op">;</span></span>
-<span id="cb18-9"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="lang ml" data-name="MATLAB">
+<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb11-1"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">3.7</span><span class="op">;</span></span>
+<span id="cb11-2"><a></a><span class="kw">if</span> <span class="va">volts</span> <span class="op">&gt;</span> <span class="fl">4.1</span></span>
+<span id="cb11-3"><a></a>    <span class="va">state</span> <span class="op">=</span> <span class="st">"full"</span><span class="op">;</span></span>
+<span id="cb11-4"><a></a><span class="kw">elseif</span> <span class="va">volts</span> <span class="op">&gt;</span> <span class="fl">3.5</span></span>
+<span id="cb11-5"><a></a>    <span class="va">state</span> <span class="op">=</span> <span class="st">"ok"</span><span class="op">;</span></span>
+<span id="cb11-6"><a></a><span class="kw">else</span></span>
+<span id="cb11-7"><a></a>    <span class="va">state</span> <span class="op">=</span> <span class="st">"low"</span><span class="op">;</span></span>
+<span id="cb11-8"><a></a><span class="kw">end</span></span>
+<span id="cb11-9"><a></a><span class="va">disp</span>(<span class="va">state</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 </div></div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-focus="1:2;2:2">
+<p>no <code>:</code> after the condition</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:4;2:4">
+<p><code>elseif</code> is one word. Python: <code>elif</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:8">
+<p>one <code>end</code> closes the whole <code>if</code> block</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:3,5,7">
+<p>MATLAB does not need the indentation. Write it for the reader; the Editor makes it for you.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:8;2:9">
+<p>both programs show <code>ok</code>: the voltage of a battery cell, 3.7 V, is between 3.5 and 4.1</p>
+</div>
+<div class="step fragment fade-up">
+<p>two conditions together: <code>if volts &gt; 3.5 &amp;&amp; volts &lt;= 4.1</code>. Python: <code>and</code>.</p>
+</div>
+</div>
+<div class="fragment fade-up takeaway">
+<p>Python: the indentation ends a block. MATLAB: the word <code>end</code> ends it.</p>
+</div>
 </section>
-<section id="for-loops" class="slide level2">
-<h2>‘For’ Loops</h2>
-<ul>
-<li>Repeat an operation a specific number of times.</li>
-<li>Loops through values in a vector (e.g., <code>1:n</code>).</li>
-<li>Can be nested.</li>
-</ul>
-<div class="sourceCode" id="cb19"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb19-1"><a></a><span class="va">vals</span> <span class="op">=</span> [<span class="fl">2</span> <span class="fl">4</span> <span class="fl">6</span> <span class="fl">8</span>]<span class="op">;</span></span>
-<span id="cb19-2"><a></a><span class="va">sum_sq</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
-<span id="cb19-3"><a></a><span class="va">doubles</span> <span class="op">=</span> <span class="va">zeros</span>(<span class="va">size</span>(<span class="va">vals</span>))<span class="op">;</span>  <span class="co">% preallocate outputs</span></span>
-<span id="cb19-4"><a></a><span class="kw">for</span> <span class="va">i</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">numel</span>(<span class="va">vals</span>)</span>
-<span id="cb19-5"><a></a>    <span class="va">doubles</span>(<span class="va">i</span>) <span class="op">=</span> <span class="va">vals</span>(<span class="va">i</span>)<span class="op">*</span><span class="fl">2</span><span class="op">;</span></span>
-<span id="cb19-6"><a></a>    <span class="va">sum_sq</span> <span class="op">=</span> <span class="va">sum_sq</span> <span class="op">+</span> <span class="va">vals</span>(<span class="va">i</span>)<span class="op">^</span><span class="fl">2</span><span class="op">;</span></span>
-<span id="cb19-7"><a></a><span class="kw">end</span></span>
-<span id="cb19-8"><a></a><span class="va">avg_sq</span> <span class="op">=</span> <span class="va">sum_sq</span> <span class="op">/</span> <span class="va">numel</span>(<span class="va">vals</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="while-loops" class="slide level2">
-<h2>‘While’ Loops</h2>
+<section id="for-k-13-runs-the-block-for-each-value" class="slide level2 dense-code">
+<h2><code>for k = 1:3</code> Runs the Block for Each Value</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li>Repeat <strong>until</strong> a condition is met.</li>
-<li><strong>Critical:</strong> Update the condition variable inside the loop!</li>
-<li><strong>Warning:</strong> Avoid infinite loops. Use <code>ctrl+c</code> to break.</li>
-</ul>
+<div class="lang py" data-name="Python (Lecture 2)">
+<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a></a>volts <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">12</span>]</span>
+<span id="cb12-2"><a></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb12-3"><a></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb12-4"><a></a>    total <span class="op">=</span> total <span class="op">+</span> volts[k]</span>
+<span id="cb12-5"><a></a><span class="bu">print</span>(total)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 </div><div class="column" style="width:50%;">
-<div class="sourceCode" id="cb20"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb20-1"><a></a><span class="va">n</span> <span class="op">=</span> <span class="fl">3</span><span class="op">;</span></span>
-<span id="cb20-2"><a></a><span class="va">total</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
-<span id="cb20-3"><a></a><span class="kw">while</span> <span class="va">n</span> <span class="op">&gt;</span> <span class="fl">0</span></span>
-<span id="cb20-4"><a></a>    <span class="va">total</span> <span class="op">=</span> <span class="va">total</span> <span class="op">+</span> <span class="va">n</span><span class="op">;</span></span>
-<span id="cb20-5"><a></a>    <span class="va">disp</span>(<span class="va">n</span>)</span>
-<span id="cb20-6"><a></a>    <span class="va">n</span> <span class="op">=</span> <span class="va">n</span> <span class="op">-</span> <span class="fl">1</span><span class="op">;</span></span>
-<span id="cb20-7"><a></a><span class="kw">end</span></span>
-<span id="cb20-8"><a></a><span class="va">fprintf</span>(<span class="st">"Total = %d\n"</span><span class="op">,</span> <span class="va">total</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="lang ml" data-name="MATLAB">
+<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb13-1"><a></a><span class="va">volts</span> <span class="op">=</span> [<span class="fl">3</span> <span class="fl">5</span> <span class="fl">12</span>]<span class="op">;</span></span>
+<span id="cb13-2"><a></a><span class="va">total</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
+<span id="cb13-3"><a></a><span class="kw">for</span> <span class="va">k</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span></span>
+<span id="cb13-4"><a></a>    <span class="va">total</span> <span class="op">=</span> <span class="va">total</span> <span class="op">+</span> <span class="va">volts</span>(<span class="va">k</span>)<span class="op">;</span></span>
+<span id="cb13-5"><a></a><span class="kw">end</span></span>
+<span id="cb13-6"><a></a><span class="va">disp</span>(<span class="va">total</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div></div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-focus="1:3;2:3">
+<p><code>for k = 1:3</code>: <code>k</code> is 1, then 2, then 3. In Python, <code>range(3)</code> gives 0, 1, 2.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:4;2:4">
+<p>the index is in <code>( )</code> and starts at 1</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:5">
+<p><code>end</code> closes the loop</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:5;2:6">
+<p>both programs show 20</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:3">
+<p>for a vector of any length: <code>for k = 1:numel(volts)</code>. Python: <code>range(len(volts))</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:3">
+<p><code>for v = volts</code> gives the values: 3, then 5, then 12. Python: <code>for v in volts:</code>.</p>
+</div>
+</div>
+<div class="fragment fade-up takeaway">
+<p>Without a loop: <code>sum(volts)</code>. In MATLAB, look for a vector function first.</p>
+</div>
+</section>
+<section id="while-repeats-while-the-condition-is-true" class="slide level2 dense-code">
+<h2><code>while</code> Repeats While the Condition Is True</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb14-1"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">12</span><span class="op">;</span></span>
+<span id="cb14-2"><a></a><span class="va">steps</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
+<span id="cb14-3"><a></a><span class="kw">while</span> <span class="va">volts</span> <span class="op">&gt;</span> <span class="fl">1</span></span>
+<span id="cb14-4"><a></a>    <span class="va">volts</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">2</span><span class="op">;</span></span>
+<span id="cb14-5"><a></a>    <span class="va">steps</span> <span class="op">=</span> <span class="va">steps</span> <span class="op">+</span> <span class="fl">1</span><span class="op">;</span></span>
+<span id="cb14-6"><a></a><span class="kw">end</span></span>
+<span id="cb14-7"><a></a><span class="va">fprintf</span>(<span class="st">"%d steps, %.2f V\n"</span><span class="op">,</span> <span class="va">steps</span><span class="op">,</span> <span class="va">volts</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Output:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>4 steps, 0.75 V</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:48%;">
+<div class="trace">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>turn</th>
+<th><code>volts &gt; 1</code></th>
+<th><code>volts</code> after</th>
+<th><code>steps</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12 &gt; 1: true</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>6 &gt; 1: true</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3 &gt; 1: true</td>
+<td>1.5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1.5 &gt; 1: true</td>
+<td>0.75</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>0.75 &gt; 1: false</td>
+<td>the loop ends</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-focus="1:3">
+<p>MATLAB checks the condition before each turn, as Python does. No <code>:</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:4-5">
+<p>MATLAB has no <code>+=</code>. Write <code>steps = steps + 1</code>.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:6-7;2:1" data-show="2:1">
+<p><code>end</code> closes the loop. <code>%d</code> is the place of an integer.</p>
+</div>
+<div class="step fragment fade-up">
+<p><code>break</code> and <code>continue</code> work as in Python. Ctrl+C in the Command Window stops a loop that does not end.</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p><code>if</code>, <code>for</code>, <code>while</code>: no <code>:</code> at the start, and <code>end</code> at the end.</p>
+</div>
+</section>
+<section id="find-the-five-python-habits-in-a-matlab-script" class="slide level2 checkpoint dense-code">
+<h2>Find the Five Python Habits in a MATLAB Script</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb16-1"><a></a><span class="va">values</span> <span class="op">=</span> [<span class="fl">4</span> <span class="fl">8</span> <span class="fl">15</span>]<span class="op">;</span></span>
+<span id="cb16-2"><a></a><span class="va">total</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
+<span id="cb16-3"><a></a><span class="kw">for</span> <span class="va">k</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">2</span></span>
+<span id="cb16-4"><a></a>    <span class="kw">if</span> <span class="va">values</span>[<span class="va">k</span>] <span class="bn">!= 8:</span></span>
+<span id="cb16-5"><a></a>        <span class="va">total</span> <span class="op">+=</span> <span class="va">values</span>(<span class="va">k</span>)<span class="op">;</span></span>
+<span id="cb16-6"><a></a>    <span class="kw">end</span></span>
+<span id="cb16-7"><a></a><span class="kw">end</span></span>
+<span id="cb16-8"><a></a><span class="va">disp</span>(<span class="va">total</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script must add the values that are not 8. MATLAB shows an error.</p>
+<ol type="1">
+<li>Find five mistakes in lines 3 to 5.</li>
+<li>What does the correct script show?</li>
+</ol>
+</div><div class="column" style="width:54%;">
+<div class="answer fragment fade-up" data-focus="3-5">
+<div class="ans-rows">
+<p><span class="ans-key">line 3</span> <span class="ans-val"><code>for k = 1:3</code></span></p>
+<p><span class="ans-key">line 4</span> <span class="ans-val"><code>if values(k) ~= 8</code></span></p>
+<p><span class="ans-key">line 5</span> <span class="ans-val"><code>total = total + values(k);</code></span></p>
+<p><span class="ans-key">shows</span> <span class="ans-val"><code>19</code></span></p>
+</div>
+<div class="ans-why fragment fade-up" data-focus="3-5">
+<p><strong>Why:</strong> the indices are 1, 2, 3. Line 4 has three mistakes: <code>[ ]</code> for the index, <code>!=</code>, and the <code>:</code> at the end. MATLAB has no <code>+=</code>. The result is 4 + 15.</p>
+</div>
+</div>
 </div></div>
 </section>
-<section id="writing-functions" class="slide level2">
-<h2>Writing Functions</h2>
-<div class="sourceCode" id="cb21"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb21-1"><a></a><span class="co">% File: summarize_readings.m</span></span>
-<span id="cb21-2"><a></a><span class="kw">function</span> [<span class="va">avg</span><span class="op">,</span> <span class="va">spread</span>] <span class="op">=</span> <span class="va">summarize_readings</span>(<span class="va">readings</span>)</span>
-<span id="cb21-3"><a></a>    <span class="kw">if</span> <span class="va">nargin</span> <span class="op">==</span> <span class="fl">0</span></span>
-<span id="cb21-4"><a></a>        <span class="va">error</span>(<span class="st">"Need readings input"</span>)<span class="op">;</span></span>
-<span id="cb21-5"><a></a>    <span class="kw">end</span></span>
-<span id="cb21-6"><a></a>    <span class="va">avg</span> <span class="op">=</span> <span class="va">mean</span>(<span class="va">readings</span>)<span class="op">;</span></span>
-<span id="cb21-7"><a></a>    <span class="va">spread</span> <span class="op">=</span> <span class="va">std</span>(<span class="va">readings</span>)<span class="op">;</span></span>
-<span id="cb21-8"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li>Unlike scripts, functions use their own ‘private’ workspace.</li>
-<li>Any required input must be passed directly to the function.</li>
-<li>Only assigned output will be delivered to the (base) workspace.</li>
-<li>Help information can be entered in comments at the top of the function script.</li>
-<li>Save the file with the same name as the function (e.g., <code>summarize_readings.m</code>).</li>
-</ul>
+<section id="a-function-is-in-its-own-file-with-the-same-name" class="slide level2 very-dense-code">
+<h2>A Function Is in Its Own File with the Same Name</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="lang py" data-name="Python (Lecture 3)">
+<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a></a><span class="kw">def</span> resistor_power(volts, ohms):</span>
+<span id="cb17-2"><a></a>    watts <span class="op">=</span> volts <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> ohms</span>
+<span id="cb17-3"><a></a>    <span class="cf">return</span> watts</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="file" data-name="resistor_power.m">
+<div class="sourceCode" id="cb18"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb18-1"><a></a><span class="kw">function</span> <span class="va">watts</span> <span class="op">=</span> <span class="va">resistor_power</span>(<span class="va">volts</span><span class="op">,</span> <span class="va">ohms</span>)</span>
+<span id="cb18-2"><a></a>    <span class="va">watts</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">.^</span> <span class="fl">2</span> <span class="op">/</span> <span class="va">ohms</span><span class="op">;</span></span>
+<span id="cb18-3"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cmdwin">
+<div class="sourceCode" id="cb19"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; p = resistor_power(12, 220)</span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>p =</span>
+<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>    0.6545</span>
+<span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; resistor_power([6 12 24], 220)</span>
+<span id="cb19-5"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb19-6"><a aria-hidden="true" tabindex="-1"></a>    0.1636    0.6545    2.6182</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1:1;2:1">
+<p>first line: <code>function</code>, the <strong>output</strong>, <code>=</code>, the name, the inputs</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:3;2:2">
+<p>no <code>return</code> line: the result is the value of <code>watts</code> at the end</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:3">
+<p><code>end</code> closes the function</p>
+</div>
+<div class="step fragment fade-up">
+<p><span class="tag t-replace">file</span> the file has the name of the function: <code>resistor_power.m</code></p>
+</div>
+<div class="step fragment fade-up" data-focus="3:1-3" data-show="3:1-3">
+<p>call it like a MATLAB function</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:2;3:4-6" data-show="3:4-6">
+<p>with <code>.^</code>, the same function works for a vector of voltages</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>The variables inside a function are local, as in Python.</p>
+</div>
 </section>
-<section id="debugging" class="slide level2">
-<h2>Debugging</h2>
-<ul>
-<li>Red underlines = errors; orange = warnings; hover to see hints.</li>
-<li>Use <code>disp</code>/<code>fprintf</code> to print variables while you iterate.</li>
-<li>MATLAB suggestions help but are not always correct.</li>
-</ul>
+<section id="a-function-can-have-two-outputs-a-b-fx" class="slide level2 dense-code">
+<h2>A Function Can Have Two Outputs: <code>[a, b] = f(x)</code></h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="file" data-name="range_of.m">
+<div class="sourceCode" id="cb20"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb20-1"><a></a><span class="kw">function</span> [<span class="va">low</span><span class="op">,</span> <span class="va">high</span>] <span class="op">=</span> <span class="va">range_of</span>(<span class="va">values</span>)</span>
+<span id="cb20-2"><a></a>    <span class="va">low</span> <span class="op">=</span> <span class="va">min</span>(<span class="va">values</span>)<span class="op">;</span></span>
+<span id="cb20-3"><a></a>    <span class="va">high</span> <span class="op">=</span> <span class="va">max</span>(<span class="va">values</span>)<span class="op">;</span></span>
+<span id="cb20-4"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cmdwin">
+<div class="sourceCode" id="cb21"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; [lo, hi] = range_of([4.5 5.25 5.0])</span>
+<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>lo =</span>
+<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>    4.5000</span>
+<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a>hi =</span>
+<span id="cb21-5"><a aria-hidden="true" tabindex="-1"></a>    5.2500</span>
+<span id="cb21-6"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; x = range_of([4.5 5.25 5.0])</span>
+<span id="cb21-7"><a aria-hidden="true" tabindex="-1"></a>x =</span>
+<span id="cb21-8"><a aria-hidden="true" tabindex="-1"></a>    4.5000</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1:1">
+<p>two outputs: their names are in square brackets</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:2-3">
+<p>the function gives each output variable a value</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:1-5">
+<p>the call has two names in brackets. Python: <code>lo, hi = range_of(...)</code> (Lecture 4).</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:6-8" data-show="2:6-8">
+<p>a call with one name gets only the <strong>first</strong> output</p>
+</div>
+<div class="step fragment fade-up">
+<p>MATLAB functions do this too: <code>[m, k] = max(values)</code> gives the largest value and its index</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>The first line of a function shows its outputs, its name and its inputs.</p>
+</div>
+</section></section>
+<section>
+<section id="part-3-plots-and-data-files" class="title-slide slide level1 section-divider center">
+<h1>Part 3: Plots and Data Files</h1>
 </section>
-<section id="debugging-breakpoints" class="slide level2">
-<h2>Debugging (Breakpoints)</h2>
-<ul>
-<li>Click the gutter to set a breakpoint (red dot).</li>
-<li>Code runs to that line; then you can step line-by-line.</li>
-<li>Inspect variables in the workspace while paused; click again to clear.</li>
-</ul>
+<section id="the-first-plot-plotx-y" class="slide level2 dense-code">
+<h2>The First Plot: <code>plot(x, y)</code></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="lang py" data-name="Python (Lecture 9)">
+<div class="sourceCode" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb22-2"><a></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb22-3"><a></a></span>
+<span id="cb22-4"><a></a>volts <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">11</span>)</span>
+<span id="cb22-5"><a></a>amps <span class="op">=</span> volts <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb22-6"><a></a></span>
+<span id="cb22-7"><a></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb22-8"><a></a>ax.plot(volts, amps)</span>
+<span id="cb22-9"><a></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="lang ml" data-name="MATLAB">
+<div class="sourceCode" id="cb23"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb23-1"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">10</span><span class="op">;</span></span>
+<span id="cb23-2"><a></a><span class="va">amps</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb23-3"><a></a><span class="va">plot</span>(<span class="va">volts</span><span class="op">,</span> <span class="va">amps</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-fragment-index="1" data-focus="1:1-2">
+<p>no <code>import</code>: vectors and plots are part of MATLAB</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="2" data-focus="1:4-5;2:1-2">
+<p>the same data: 0, 1, …, 10 V and the current through a 100 ohm resistor. <code>0:10</code> includes the 10.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="3" data-focus="1:7-9;2:3">
+<p><code>plot(x, y)</code> opens the figure window and draws the line. There is no <code>fig</code>, no <code>ax</code>, no <code>show</code>.</p>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><img data-src="../assets/l12_first_plot.png" class="fig fragment" data-fragment-index="3" alt="A MATLAB figure with one straight line from 0 volts, 0 amperes to 10 volts, 0.1 amperes. The axes have numbers but no labels."></p>
+<div class="fragment fade-up takeaway" data-fragment-index="4">
+<p>Matplotlib took its function names from MATLAB. You know most of them.</p>
+</div>
+</div></div>
 </section>
-<section id="debugging-visual" class="slide level2">
-<h2>Debugging (Visual)</h2>
-
-
-
-<img data-src="../assets/images/debugging.png" class="r-stretch"></section></section>
+<section id="a-complete-plot-hold-on-legend-labels-grid" class="slide level2 dense-code">
+<h2>A Complete Plot: <code>hold on</code>, Legend, Labels, Grid</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="sourceCode" id="cb24"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb24-1"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">10</span><span class="op">;</span></span>
+<span id="cb24-2"><a></a><span class="va">plot</span>(<span class="va">volts</span><span class="op">,</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">100</span>)</span>
+<span id="cb24-3"><a></a><span class="va">hold</span> <span class="va">on</span></span>
+<span id="cb24-4"><a></a><span class="va">plot</span>(<span class="va">volts</span><span class="op">,</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">220</span>)</span>
+<span id="cb24-5"><a></a><span class="va">hold</span> <span class="va">off</span></span>
+<span id="cb24-6"><a></a><span class="va">legend</span>(<span class="st">"100 ohm"</span><span class="op">,</span> <span class="st">"220 ohm"</span><span class="op">,</span> <span class="st">"Location"</span><span class="op">,</span> <span class="st">"northwest"</span>)</span>
+<span id="cb24-7"><a></a><span class="va">title</span>(<span class="st">"Current through two resistors"</span>)</span>
+<span id="cb24-8"><a></a><span class="va">xlabel</span>(<span class="st">"voltage (V)"</span>)</span>
+<span id="cb24-9"><a></a><span class="va">ylabel</span>(<span class="st">"current (A)"</span>)</span>
+<span id="cb24-10"><a></a><span class="va">grid</span> <span class="va">on</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-fragment-index="1" data-focus="3-5" data-show="3-5">
+<p>a second <code>plot</code> call <strong>replaces</strong> the first line. After <code>hold on</code>, MATLAB adds the new line to the axes.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="2" data-focus="6" data-show="6">
+<p><code>legend</code>: the names of the lines, in the order of the <code>plot</code> calls. <code>"Location", "northwest"</code> puts the box at the top left.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="3" data-focus="7-9" data-show="7-9">
+<p><code>title</code>, <code>xlabel</code>, <code>ylabel</code>. In Matplotlib: <code>ax.set_title</code>, <code>ax.set_xlabel</code>, <code>ax.set_ylabel</code>.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="4" data-focus="10" data-show="10">
+<p><code>grid on</code> draws the grid lines. In Matplotlib: <code>ax.grid(True)</code>.</p>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<div class="figstack">
+<p><img data-src="../assets/l12_complete_0.png" class="fig" alt="One straight line: the current through the 100 ohm resistor."></p>
+<p><img data-src="../assets/l12_complete_1.png" class="fig fragment" data-fragment-index="1" alt="Two straight lines in one axes, one blue and one orange."></p>
+<p><img data-src="../assets/l12_complete_2.png" class="fig fragment" data-fragment-index="2" alt="The same two lines with a legend box at the top left: 100 ohm and 220 ohm."></p>
+<p><img data-src="../assets/l12_complete_3.png" class="fig fragment" data-fragment-index="3" alt="The same plot with the title Current through two resistors, the x axis label voltage (V) and the y axis label current (A)."></p>
+<p><img data-src="../assets/l12_complete_4.png" class="fig fragment" data-fragment-index="4" alt="The same plot with grid lines."></p>
+</div>
+<div class="fragment fade-up takeaway" data-fragment-index="5">
+<p>Every axis needs a <strong>name</strong> and a <strong>unit</strong>.</p>
+</div>
+</div></div>
+</section>
+<section id="one-short-string-sets-color-line-style-and-marker" class="slide level2">
+<h2>One Short String Sets Color, Line Style and Marker</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="sourceCode" id="cb25"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb25-1"><a></a><span class="va">t</span> <span class="op">=</span> <span class="va">linspace</span>(<span class="fl">0</span><span class="op">,</span> <span class="fl">0.04</span><span class="op">,</span> <span class="fl">9</span>)<span class="op">;</span></span>
+<span id="cb25-2"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">sin</span>(<span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="fl">50</span> <span class="op">*</span> <span class="va">t</span>)<span class="op">;</span></span>
+<span id="cb25-3"><a></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">volts</span><span class="op">,</span> <span class="st">"r--o"</span><span class="op">,</span> <span class="st">"LineWidth"</span><span class="op">,</span> <span class="fl">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-fragment-index="1" data-focus="1-2">
+<p>the sine wave of Lecture 9: 5 V, 50 Hz, 9 points. <code>sin</code> and <code>pi</code> need no <code>np.</code></p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="2" data-focus="3">
+<p>the third argument is one string: <code>r</code> red, <code>--</code> dashed, <code>o</code> circles</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="3" data-focus="3">
+<p><code>"LineWidth", 2</code>: a name, then its value. In Matplotlib: <code>linewidth=2</code>.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="4" data-focus="1,3">
+<p>for a smooth curve: 200 points and the string <code>"r-"</code></p>
+</div>
+</div>
+<div class="cmp">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>letters in the string</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>color</td>
+<td><code>r</code> red, <code>g</code> green, <code>b</code> blue, <code>k</code> black, <code>m</code> magenta</td>
+</tr>
+<tr class="even">
+<td>line style</td>
+<td><code>-</code> solid, <code>--</code> dashed, <code>:</code> dotted, <code>-.</code> dash-dot</td>
+</tr>
+<tr class="odd">
+<td>marker</td>
+<td><code>o</code> circle, <code>s</code> square, <code>^</code> triangle, <code>x</code> cross, <code>*</code> star</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="figstack">
+<p><img data-src="../assets/l12_style_9.png" class="fig fragment" data-fragment-index="2" alt="The sine wave drawn with 9 points as a red dashed line with a circle at each point. It looks like a triangle wave."></p>
+<p><img data-src="../assets/l12_style_200.png" class="fig fragment" data-fragment-index="4" alt="The same sine wave drawn with 200 points as a red solid line. The curve looks smooth."></p>
+</div>
+</div></div>
+</section>
+<section id="subplot2-1-n-puts-two-axes-in-one-figure" class="slide level2 dense-code">
+<h2><code>subplot(2, 1, n)</code> Puts Two Axes in One Figure</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="sourceCode" id="cb26"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb26-1"><a></a><span class="va">t</span> <span class="op">=</span> <span class="va">linspace</span>(<span class="fl">0</span><span class="op">,</span> <span class="fl">0.04</span><span class="op">,</span> <span class="fl">200</span>)<span class="op">;</span></span>
+<span id="cb26-2"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">sin</span>(<span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="fl">50</span> <span class="op">*</span> <span class="va">t</span>)<span class="op">;</span></span>
+<span id="cb26-3"><a></a><span class="va">amps</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb26-4"><a></a></span>
+<span id="cb26-5"><a></a><span class="va">subplot</span>(<span class="fl">2</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span> <span class="fl">1</span>)</span>
+<span id="cb26-6"><a></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">volts</span>)</span>
+<span id="cb26-7"><a></a><span class="va">ylabel</span>(<span class="st">"voltage (V)"</span>)</span>
+<span id="cb26-8"><a></a></span>
+<span id="cb26-9"><a></a><span class="va">subplot</span>(<span class="fl">2</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span> <span class="fl">2</span>)</span>
+<span id="cb26-10"><a></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">amps</span>)</span>
+<span id="cb26-11"><a></a><span class="va">ylabel</span>(<span class="st">"current (A)"</span>)</span>
+<span id="cb26-12"><a></a><span class="va">xlabel</span>(<span class="st">"time (s)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="steps swap">
+<div class="step fragment fade-up" data-fragment-index="1" data-focus="5-7">
+<p><code>subplot(2, 1, 1)</code>: 2 rows, 1 column, axes number 1. The next commands draw in this axes.</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="2" data-focus="9-12">
+<p><code>subplot(2, 1, 2)</code>: the next commands draw in axes number 2</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="3">
+<p>logarithmic axes: <code>semilogx(x, y)</code>, <code>semilogy</code>, <code>loglog</code> in place of <code>plot</code>, as in Lecture 9</p>
+</div>
+<div class="step fragment fade-up" data-fragment-index="4">
+<p>save the figure as an image: <code>exportgraphics(gcf, "sine.png")</code>. <code>gcf</code> is the current figure.</p>
+</div>
+</div>
+</div><div class="column" style="width:46%;">
+<p><img data-src="../assets/l12_subplot.png" class="fig" alt="A figure with two axes. The top axes shows the voltage, a sine wave between minus 5 and 5 volts. The bottom axes shows the current, a sine wave between minus 0.05 and 0.05 amperes. The time axis goes from 0 to 0.04 seconds."></p>
+<div class="fragment fade-up takeaway" data-fragment-index="5">
+<p><code>subplot(rows, columns, number)</code>: the number starts at 1.</p>
+</div>
+</div></div>
+</section>
+<section id="find-the-mistake-in-a-plot-script" class="slide level2 checkpoint">
+<h2>Find the Mistake in a Plot Script</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="sourceCode" id="cb27"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb27-1"><a></a><span class="va">t</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">0.001</span><span class="op">:</span><span class="fl">0.04</span><span class="op">;</span></span>
+<span id="cb27-2"><a></a><span class="va">v</span> <span class="op">=</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">sin</span>(<span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="fl">50</span> <span class="op">*</span> <span class="va">t</span>)<span class="op">;</span></span>
+<span id="cb27-3"><a></a><span class="va">p</span> <span class="op">=</span> <span class="va">v</span> <span class="op">*</span> <span class="va">v</span> <span class="op">/</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb27-4"><a></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">p</span>)</span>
+<span id="cb27-5"><a></a><span class="va">xlabel</span>(<span class="st">"time (s)"</span>)</span>
+<span id="cb27-6"><a></a><span class="va">ylabel</span>(<span class="st">"power (W)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script must plot the power in a 100 ohm resistor.</p>
+<ol type="1">
+<li>How many values does <code>t</code> have?</li>
+<li>Line 3 gives an error. Write the correct line.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div class="answer fragment fade-up" data-focus="1,3">
+<div class="ans-rows">
+<p><span class="ans-key">values in <code>t</code></span> <span class="ans-val">41</span></p>
+<p><span class="ans-key">line 3</span> <span class="ans-val"><code>p = v .* v / 100;</code></span></p>
+</div>
+<div class="ans-why fragment fade-up" data-focus="1,3">
+<p><strong>Why:</strong> <code>t</code> goes from 0 to 0.04 in steps of 0.001: 40 steps, 41 values, because the stop value is in the vector. <code>v * v</code> is matrix multiplication. For two vectors, write the dot. <code>v .^ 2 / 100</code> is also correct.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="readmatrix-reads-a-csv-file-of-numbers" class="slide level2 dense-code">
+<h2><code>readmatrix</code> Reads a CSV File of Numbers</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="file" data-name="log.csv">
+<div class="sourceCode" id="cb28"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>time,volts</span>
+<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>0,4.5</span>
+<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a>1,5.25</span>
+<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a>2,5.0</span>
+<span id="cb28-5"><a aria-hidden="true" tabindex="-1"></a>3,4.9</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb29-1"><a></a><span class="va">data</span> <span class="op">=</span> <span class="va">readmatrix</span>(<span class="st">"log.csv"</span>)<span class="op">;</span></span>
+<span id="cb29-2"><a></a><span class="va">t</span> <span class="op">=</span> <span class="va">data</span>(<span class="op">:,</span> <span class="fl">1</span>)<span class="op">;</span></span>
+<span id="cb29-3"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="va">data</span>(<span class="op">:,</span> <span class="fl">2</span>)<span class="op">;</span></span>
+<span id="cb29-4"><a></a><span class="va">fprintf</span>(<span class="st">"average: %.2f V\n"</span><span class="op">,</span> <span class="va">mean</span>(<span class="va">volts</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Output:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>average: 4.91 V</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:50%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1:1-5;2:1">
+<p>one function call reads the file. It leaves out the header line. The values are <strong>numbers</strong>, not strings.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:2-5">
+<p><code>data</code> is a matrix: 4 rows and 2 columns</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:2-3">
+<p><code>data(:, 1)</code>: all rows, column 1. <code>data(:, 2)</code>: all rows, column 2.</p>
+</div>
+<div class="step fragment fade-up" data-focus="2:4;3:1" data-show="3:1">
+<p><code>mean</code> takes the whole column. No loop.</p>
+</div>
+<div class="step fragment fade-up">
+<p>the file is in the Current Folder, or you give a relative path (Lecture 10)</p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p>Lecture 10 in Python: loop, strip, split, convert. In MATLAB: one line.</p>
+</div>
+</section>
+<section id="writematrix-writes-a-matrix-to-a-csv-file" class="slide level2">
+<h2><code>writematrix</code> Writes a Matrix to a CSV File</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb31"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb31-1"><a></a><span class="va">volts</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">2</span><span class="op">:</span><span class="fl">6</span><span class="op">;</span></span>
+<span id="cb31-2"><a></a><span class="va">amps</span> <span class="op">=</span> <span class="va">volts</span> <span class="op">/</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb31-3"><a></a></span>
+<span id="cb31-4"><a></a><span class="va">result</span> <span class="op">=</span> [<span class="va">volts</span><span class="op">'</span> <span class="va">amps</span><span class="op">'</span>]<span class="op">;</span></span>
+<span id="cb31-5"><a></a><span class="va">writematrix</span>(<span class="va">result</span><span class="op">,</span> <span class="st">"result.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="file" data-name="result.csv">
+<div class="sourceCode" id="cb32"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>0,0</span>
+<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a>2,0.02</span>
+<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a>4,0.04</span>
+<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a>6,0.06</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="steps">
+<div class="step fragment fade-up" data-focus="1:1-2">
+<p>two row vectors with 4 values each</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:4">
+<p><code>'</code> after a name turns the row into a column. <code>[a b]</code> puts the two columns side by side: 4 rows, 2 columns.</p>
+</div>
+<div class="step fragment fade-up" data-focus="1:5;2:1-4" data-show="2:1-4">
+<p>one line of the file for each row of the matrix, with commas between the values</p>
+</div>
+<div class="step fragment fade-up">
+<p>an old file with this name is replaced, as with mode <code>"w"</code> in Python. The file has no header line.</p>
+</div>
+<div class="step fragment fade-up">
+<p>for text with numbers, the three steps of Lecture 10: <code>fopen</code>, <code>fprintf</code>, <code>fclose</code></p>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up takeaway">
+<p><code>readmatrix</code> and <code>writematrix</code>: a table of numbers goes to a file and comes back in one line each.</p>
+</div>
+</section>
+<section id="exit-ticket" class="slide level2 checkpoint dense-code">
+<h2>Exit Ticket</h2>
+<div class="columns">
+<div class="column" style="width:44%;">
+<p>Write a MATLAB function with the name <code>average_of</code>.</p>
+<ul>
+<li>Input: a vector of numbers</li>
+<li>Output: the average of the numbers</li>
+<li>Use a <code>for</code> loop. Do not use <code>mean</code> or <code>sum</code>.</li>
+</ul>
+<p>Write the name of the file too.</p>
+<div class="cmdwin">
+<div class="sourceCode" id="cb33"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>&gt;&gt; average_of([4.5 5.25 5.0])</span>
+<span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>ans =</span>
+<span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a>    4.9167</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column" style="width:56%;">
+<div class="answer fragment fade-up">
+<div class="file" data-name="average_of.m">
+<div class="sourceCode" id="cb34"><pre class="sourceCode numberSource matlab number-lines code-with-copy"><code class="sourceCode matlab"><span id="cb34-1"><a></a><span class="kw">function</span> <span class="va">avg</span> <span class="op">=</span> <span class="va">average_of</span>(<span class="va">values</span>)</span>
+<span id="cb34-2"><a></a>    <span class="va">total</span> <span class="op">=</span> <span class="fl">0</span><span class="op">;</span></span>
+<span id="cb34-3"><a></a>    <span class="kw">for</span> <span class="va">k</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">numel</span>(<span class="va">values</span>)</span>
+<span id="cb34-4"><a></a>        <span class="va">total</span> <span class="op">=</span> <span class="va">total</span> <span class="op">+</span> <span class="va">values</span>(<span class="va">k</span>)<span class="op">;</span></span>
+<span id="cb34-5"><a></a>    <span class="kw">end</span></span>
+<span id="cb34-6"><a></a>    <span class="va">avg</span> <span class="op">=</span> <span class="va">total</span> <span class="op">/</span> <span class="va">numel</span>(<span class="va">values</span>)<span class="op">;</span></span>
+<span id="cb34-7"><a></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="ans-why fragment fade-up" data-focus="2:1,3,5,7">
+<p><strong>Check:</strong> the output variable <code>avg</code> gets a value. The loop starts at 1. There are two <code>end</code> words: one for the loop, one for the function.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<div class="card-grid">
+<div class="card fragment fade-up">
+<p><strong>Vectors</strong></p>
+<ul>
+<li><code>[0 2 4 6]</code>, <code>0:2:6</code>, <code>linspace(0, 6, 4)</code></li>
+<li>the stop value of <code>:</code> is in the vector</li>
+<li>index in <code>( )</code>, from 1; <code>end</code> is the last</li>
+<li>between two vectors: <code>.*</code> <code>./</code> <code>.^</code></li>
+</ul>
+</div>
+<div class="card fragment fade-up">
+<p><strong>Programs</strong></p>
+<ul>
+<li>a script and a function are <code>.m</code> files</li>
+<li><code>;</code> at the end of a line hides the result</li>
+<li><code>if</code>, <code>for</code>, <code>while</code>, <code>function</code>: no <code>:</code>, close with <code>end</code></li>
+<li><code>function out = name(in)</code>: the file is <code>name.m</code></li>
+</ul>
+</div>
+<div class="card fragment fade-up">
+<p><strong>Plots and data files</strong></p>
+<ul>
+<li><code>plot(x, y)</code>, then <code>hold on</code> for the next line</li>
+<li><code>legend</code>, <code>title</code>, <code>xlabel</code>, <code>ylabel</code>, <code>grid on</code></li>
+<li><code>subplot(rows, columns, number)</code></li>
+<li><code>readmatrix</code>, <code>writematrix</code> for a CSV file of numbers</li>
+</ul>
+</div>
+</div>
+<div class="fragment fade-up takeaway">
+<p>Practice: <strong>MATLAB Onramp</strong>, a free online course of MathWorks, about 2 hours.</p>
+</div>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -951,6 +1530,69 @@ body.smaller .reveal .slides section { font-size: 0.95em; }
           RevealZoom
         ]
       });
+    </script>
+    <!-- Lecture steps (2026-11-10): fragments that reveal and spotlight code lines.
+         On any fragment:  data-show="2-4"   lines stay invisible until this fragment is shown
+                           data-focus="2-4"  lines are spotlighted while this fragment is the current one
+         Address another code block of the slide with "block:lines", join targets with ";"  e.g. "1:6-8;2:2-3".
+         Slides marked auto-animate get a data-id per code line, so equal lines move and new lines fade in. -->
+    <script>
+    (function () {
+      function lineSpans(code) {
+        return Array.from(code.children).filter(function (e) { return e.tagName === 'SPAN'; });
+      }
+      function parse(spec) {
+        return spec.split(';').map(function (part) {
+          var block = 1, body = part.trim();
+          var m = body.match(/^(\d+):(.*)$/);
+          if (m) { block = +m[1]; body = m[2]; }
+          var set = [];
+          body.split(',').forEach(function (r) {
+            var ab = r.split('-').map(Number);
+            for (var i = ab[0]; i <= (ab[1] || ab[0]); i++) set.push(i);
+          });
+          return { block: block, lines: set };
+        });
+      }
+      function update(slide) {
+        if (!slide || slide.classList.contains('stack')) return;
+        var codes = Array.from(slide.querySelectorAll('pre > code'));
+        var all = codes.map(lineSpans);
+        codes.forEach(function (c, i) {
+          c.classList.remove('has-focus');
+          all[i].forEach(function (l) { l.classList.remove('step-hidden', 'step-focus'); });
+        });
+        function apply(el, attr, cls, mark) {
+          parse(el.getAttribute(attr)).forEach(function (t) {
+            var ls = all[t.block - 1];
+            if (!ls) return;
+            t.lines.forEach(function (n) { if (ls[n - 1]) ls[n - 1].classList.add(cls); });
+            if (mark) codes[t.block - 1].classList.add('has-focus');
+          });
+        }
+        slide.querySelectorAll('[data-show]').forEach(function (f) {
+          if (!f.classList.contains('visible')) apply(f, 'data-show', 'step-hidden', false);
+        });
+        slide.querySelectorAll('.current-fragment[data-focus]').forEach(function (f) {
+          apply(f, 'data-focus', 'step-focus', true);
+        });
+      }
+      function boot() {
+        document.querySelectorAll('.reveal .slides section[data-auto-animate] pre > code').forEach(function (code) {
+          lineSpans(code).forEach(function (l) {
+            var text = l.textContent.trim();
+            if (text) l.setAttribute('data-id', 'code-line:' + text);
+          });
+        });
+        Reveal.getSlides().forEach(update);
+        ['slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(function (ev) {
+          Reveal.on(ev, function () { update(Reveal.getCurrentSlide()); });
+        });
+      }
+      window.addEventListener('load', function () {
+        if (Reveal.isReady()) boot(); else Reveal.on('ready', boot);
+      });
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
     window.document.addEventListener("DOMContentLoaded", function (event) {
